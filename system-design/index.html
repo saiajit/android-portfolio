@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>System Design Field Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Learn system design from the basics: short lessons, diagrams, quizzes and hands-on labs, built for your phone.">
+<meta name="theme-color" content="#F3F5F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E151C" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest" data-pwa>
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" data-pwa>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<!--BODY-START-->
+<a class="skip" href="#view">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="System Design Field Guide, home">
+    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="8" y="2" width="8" height="5" rx="1.2"></rect>
+      <rect x="2" y="17" width="8" height="5" rx="1.2"></rect>
+      <rect x="14" y="17" width="8" height="5" rx="1.2" class="hot"></rect>
+      <path d="M12 7v5M6 17v-5h12v5"></path>
+    </svg>
+    <span class="brand-name">Field Guide</span>
+  </a>
+  <button class="icon-btn" id="options-open" type="button" aria-haspopup="dialog" aria-controls="options" aria-label="Reading options">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg>
+  </button>
+</header>
+
+<main id="view" tabindex="-1" aria-live="polite"></main>
+
+<nav class="tabbar" aria-label="Sections">
+  <a href="#home" data-tab="home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 5.5v14C9.5 18 6.5 18 4 19.5zM12 5.5C14.5 4 17.5 4 20 5.5v14c-2.5-1.5-5.5-1.5-8 0"></path></svg>
+    <span>Learn</span>
+  </a>
+  <a href="#labs" data-tab="labs">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.5 9.5A1.6 1.6 0 0 0 5.9 21h12.2a1.6 1.6 0 0 0 1.4-2.5L14 9V3M7.5 15h9"></path></svg>
+    <span>Labs</span>
+  </a>
+  <a href="#review" data-tab="review">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"></path><path d="M9 12.5l2 2 4-4.5"></path></svg>
+    <span>Review</span>
+  </a>
+  <a href="#glossary" data-tab="glossary">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l4.5-12h1L14 19M5.8 15h6.4"></path><path d="M16 9h4M16 13h4M16 17h4"></path></svg>
+    <span>Glossary</span>
+  </a>
+</nav>
+
+<div class="sheet-backdrop" id="options-backdrop" hidden></div>
+<section class="sheet" id="options" role="dialog" aria-modal="true" aria-labelledby="options-title" hidden>
+  <div class="sheet-head">
+    <h2 id="options-title">Reading options</h2>
+    <button class="icon-btn" id="options-close" type="button" aria-label="Close options">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+  </div>
+  <div class="sheet-row">
+    <span class="sheet-label" id="theme-label">Theme</span>
+    <div class="seg" role="radiogroup" aria-labelledby="theme-label" id="theme-seg">
+      <button type="button" role="radio" data-theme-choice="system">System</button>
+      <button type="button" role="radio" data-theme-choice="light">Light</button>
+      <button type="button" role="radio" data-theme-choice="dark">Dark</button>
+    </div>
+  </div>
+  <div class="sheet-row">
+    <span class="sheet-label">Text size</span>
+    <div class="seg">
+      <button type="button" id="text-smaller" aria-label="Smaller text">A&minus;</button>
+      <output id="text-size-value" class="seg-value">100%</output>
+      <button type="button" id="text-larger" aria-label="Larger text">A+</button>
+    </div>
+  </div>
+  <div class="sheet-row column">
+    <span class="sheet-label">Your progress</span>
+    <p class="sheet-note">Progress and quiz history are saved in this browser only. Nothing is sent anywhere.</p>
+    <button type="button" class="btn ghost danger" id="reset-ask">Reset progress</button>
+    <div class="confirm" id="reset-confirm" hidden>
+      <p>Clear completed lessons and quiz history on this device?</p>
+      <div class="confirm-actions">
+        <button type="button" class="btn ghost" id="reset-cancel">Keep it</button>
+        <button type="button" class="btn danger-solid" id="reset-do">Clear progress</button>
+      </div>
+    </div>
+  </div>
+</section>
+<!--BODY-END-->
+
+<script src="js/sd.js"></script>
+<script src="js/diagram.js"></script>
+<script src="js/content/m1-foundations.js"></script>
+<script src="js/content/m2-scaling.js"></script>
+<script src="js/content/m3-data.js"></script>
+<script src="js/content/m4-speed.js"></script>
+<script src="js/content/m5-communication.js"></script>
+<script src="js/content/m6-reliability.js"></script>
+<script src="js/content/m7-practice.js"></script>
+<script src="js/content/glossary.js"></script>
+<script src="js/labs/load-balancer.js"></script>
+<script src="js/labs/lru-cache.js"></script>
+<script src="js/labs/consistent-hashing.js"></script>
+<script src="js/labs/token-bucket.js"></script>
+<script src="js/labs/estimator.js"></script>
+<script src="js/labs/availability.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

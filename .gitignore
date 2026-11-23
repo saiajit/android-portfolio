@@ -32,3 +32,7 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# Node / test output
+node_modules/
+system-design/tests/screenshots/
