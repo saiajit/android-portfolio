@@ -35,3 +35,7 @@ google-services.json
 
 # Kotlin 2.x compiler cache
 .kotlin/
+
+# Python
+__pycache__/
+*.pyc

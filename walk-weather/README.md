@@ -85,8 +85,7 @@ next 7 days for Johnston and Waukee, using the colder of the two cities each hou
 - **10°C or warmer** between 7 AM and 9 PM: windows for groceries and errands.
 
 ```
-$ python3 alerts/forecast_alert.py            # °C (default)
-$ python3 alerts/forecast_alert.py --fahrenheit
+$ python3 alerts/forecast_alert.py      # °C; add --fahrenheit for °F
 Below 0°C: Mon -3°, Tue -2°, Wed -2°, Fri -1°. Get heater now. 10°C+: Fri 1p-4p
 
 Today: 8° to 9°C (feels 7°), wind to 5 mph | 10°C+ errands: none
