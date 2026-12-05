@@ -74,3 +74,31 @@ app/src/main/java/com/saiajit/walkweather/
 There are 28 JVM unit tests. They cover the 8°/7 mph boundaries, mixing up °F and °C (an error,
 not a silent wrong answer), the no-spam rules, one city failing, and parsing a real captured
 Open-Meteo response plus its error responses.
+
+## Daily phone alert (no app needed)
+
+`alerts/forecast_alert.py` sends a morning push notification through a Claude scheduled
+task, so it reaches any phone with the Claude app, including an iPhone. It looks at the
+next 7 days for Johnston and Waukee, using the colder of the two cities each hour:
+
+- **Below 0°C** on any day: prepare (heater, groceries) before it arrives.
+- **10°C or warmer** between 7 AM and 9 PM: windows for groceries and errands.
+
+```
+$ python3 alerts/forecast_alert.py            # °C (default)
+$ python3 alerts/forecast_alert.py --fahrenheit
+Below 0°C: Mon -3°, Tue -2°, Wed -2°, Fri -1°. Get heater now. 10°C+: Fri 1p-4p
+
+Today: 8° to 9°C (feels 7°), wind to 5 mph | 10°C+ errands: none
+Mon Dec 7: -3° to 7°C (feels -7°), wind to 13 mph | BELOW 0; 10°C+ errands: none
+...
+```
+
+The first line is the notification (always under 200 characters). Forecasts come from the
+US National Weather Service, with Open-Meteo as a backup. Open-Meteo alone isn't reliable
+from cloud servers: its free tier allows 10,000 requests per day per IP address, and shared
+cloud IPs use that up, which returned HTTP 429 during testing.
+
+The scheduled task embeds a copy of this script. If you change the script, update the task too.
+
+Tests: `cd alerts && python3 -m unittest test_forecast_alert` (18 tests, standard library only).
